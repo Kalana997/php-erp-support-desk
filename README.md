@@ -4,7 +4,7 @@ A PHP portfolio project inspired by ERP application support across procurement, 
 
 ## Run locally
 
-Requires PHP 8.3 with PDO SQLite.
+Requires PHP 8.3 with PDO SQLite. No .env file is required. Set the demo password in your shell. The app creates its SQLite database under the ignored var directory.
 
 ```powershell
 $env:SUPPORT_DEMO_PASSWORD = 'Choose-A-Local-Test-Password'
