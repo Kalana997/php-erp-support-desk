@@ -1,6 +1,6 @@
 # ERP Support Desk
 
-A PHP portfolio project inspired by ERP application support across procurement, inventory and finance. The cases and records are fictional. Scope includes incident intake, role-based ticket visibility, response deadlines, status transitions and an auditable investigation timeline.
+An independent PHP and SQLite portfolio demo inspired by my work as a Full-Stack Developer & QA Automation Intern at XSoftUs Software & Technology Company (February–July 2026), where I helped maintain and support ERP workflows across procurement, inventory, and finance. I built this demo after the internship using fictional cases and records. It covers incident intake, role-based ticket visibility, response targets, status transitions, and an auditable investigation timeline.
 
 ## Run locally
 
