@@ -33,6 +33,7 @@
     <h1>#<?= h($ticket['id']) ?> <?= h($ticket['title']) ?></h1>
     <p><?= h($ticket['module']) ?> · <?= h($ticket['priority']) ?> · <?= h($ticket['status']) ?></p>
     <p>Response target <?= h(gmdate('j M Y, H:i', $ticket['due_at'])) ?> UTC</p>
+    <p><a href="/index.php/api/ticket?ticket=<?= h($ticket['id']) ?>">View incident and timeline as JSON</a></p>
     <h2>Investigation timeline</h2>
     <ol class="timeline">
       <?php foreach ($events as $event): ?>
@@ -57,6 +58,9 @@
       <form method="get" class="filter">
         <label>Status<select name="status"><option value="">All statuses</option>
         <?php foreach ($statuses as $option): ?><option <?= $status === $option ? 'selected' : '' ?>><?= h($option) ?></option><?php endforeach ?>
+        </select></label>
+        <label>Module<select name="module"><option value="">All modules</option>
+        <?php foreach (SupportDesk::MODULES as $option): ?><option <?= $module === $option ? 'selected' : '' ?>><?= h($option) ?></option><?php endforeach ?>
         </select></label>
         <button>Filter</button>
       </form>

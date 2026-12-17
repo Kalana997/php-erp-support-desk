@@ -34,6 +34,28 @@ function redirect(string $target = '/'): never
     exit;
 }
 
+if (($_SERVER['PATH_INFO'] ?? '') === '/api/ticket') {
+    header('Content-Type: application/json; charset=utf-8');
+    $response = ['error' => 'Sign in to continue.'];
+    $code = 401;
+    if ($_SERVER['REQUEST_METHOD'] !== 'GET') {
+        header('Allow: GET');
+        $response = ['error' => 'Method not allowed.'];
+        $code = 405;
+    } elseif ($actor) {
+        try {
+            $response = ['ticket' => $desk->ticket($id, $actor), 'timeline' => $desk->history($id, $actor)];
+            $code = 200;
+        } catch (OutOfBoundsException) {
+            $response = ['error' => 'Ticket unavailable.'];
+            $code = 404;
+        }
+    }
+    http_response_code($code);
+    echo json_encode($response, JSON_INVALID_UTF8_SUBSTITUTE | JSON_THROW_ON_ERROR);
+    exit;
+}
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     try {
         if (!hash_equals($_SESSION['csrf'], field('csrf'))) {
@@ -83,7 +105,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 $status = is_string($_GET['status'] ?? null) ? $_GET['status'] : '';
 $statuses = array_keys(SupportDesk::TRANSITIONS);
 if (!in_array($status, $statuses, true)) $status = '';
-$tickets = $actor ? $desk->visible($actor, $status) : [];
+$module = is_string($_GET['module'] ?? null) ? $_GET['module'] : '';
+if (!in_array($module, SupportDesk::MODULES, true)) $module = '';
+$tickets = $actor ? $desk->visible($actor, $status, $module) : [];
 $ticket = null;
 $events = [];
 if ($actor && $id) {

@@ -33,6 +33,9 @@ $id = $desk->create('Test stock discrepancy', 'Inventory', 'High', 'Reproduce in
 $ticket = $desk->ticket($id, $reporter);
 check($ticket['due_at'] - $ticket['created_at'] === 8 * 3600, 'High priority should get an eight-hour target.');
 check(count($desk->visible($agent, 'Open')) === 1 && $desk->visible($other) === [], 'Ticket visibility and filtering failed.');
+check(count($desk->visible($agent, 'Open', 'Inventory')) === 1, 'Combined filters should include a matching incident.');
+check($desk->visible($agent, 'Open', 'Finance') === [], 'Module filters must exclude unrelated incidents.');
+check($desk->visible($other, 'Open', 'Inventory') === [], 'Module filters must preserve ownership.');
 expect(OutOfBoundsException::class, fn() => $desk->ticket($id, $other));
 expect(OutOfBoundsException::class, fn() => $desk->history($id, $other));
 expect(DomainException::class, fn() => $desk->update($id, $reporter, 'Investigating', 'Unauthorized change.'));

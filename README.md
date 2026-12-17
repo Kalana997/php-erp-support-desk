@@ -1,10 +1,10 @@
 # ERP Support Desk
 
-An independent PHP and SQLite portfolio demo inspired by my work as a Full-Stack Developer & QA Automation Intern at XSoftUs Software & Technology Company (February–July 2026), where I helped maintain and support ERP workflows across procurement, inventory, and finance. I built this demo after the internship using fictional cases and records. It covers incident intake, role-based ticket visibility, response targets, status transitions, and an auditable investigation timeline.
+An independent PHP and SQLite portfolio application inspired by my work as a Full-Stack Developer & QA Automation Intern at XSoftUs Software & Technology Company (February–July 2026), where I helped maintain and support ERP workflows across procurement, inventory, and finance. I built this application after the internship using fictional cases and records. It covers incident intake, role-based ticket visibility, response targets, status transitions, and an auditable investigation timeline.
 
 ## Run locally
 
-Requires PHP 8.3 with PDO SQLite. No .env file is required. Set the demo password in your shell. The app creates its SQLite database under the ignored var directory.
+Requires PHP 8.3 with PDO SQLite. No .env file is required. Set the local test password in your shell. The app creates its SQLite database under the ignored var directory.
 
 ```powershell
 $env:SUPPORT_DEMO_PASSWORD = 'Choose-A-Local-Test-Password'
@@ -27,9 +27,9 @@ Run `php tests/support.php` to check access rules, deadline calculations, reject
 | tests/support.php | Workflow and permission regression checks |
 | docs/incident-walkthrough.md | Reproducible support exercise and diagnostic SQL |
 
-While signed in, the read-only JSON endpoint is available at `/index.php/api/ticket?ticket=1`. It enforces the same ownership rules as the UI.
+While signed in, the read-only JSON endpoint is available at `/index.php/api/ticket?ticket=1`. It returns the incident and investigation timeline and enforces the same ownership rules as the UI. The incident queue can be filtered by both status and ERP module.
 
-I chose plain PHP and SQLite for a low-dependency local demo. This repository illustrates incident handling and the steps of a maintenance investigation. It was developed as a current portfolio project based on the topics listed in my CV.
+I chose plain PHP and SQLite for a low-dependency local installation. This repository illustrates incident handling and the steps of a maintenance investigation. It was developed as a current portfolio project based on the topics listed in my CV.
 
 ## ERP integration exercise
 

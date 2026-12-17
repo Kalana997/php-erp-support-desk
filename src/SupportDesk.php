@@ -47,13 +47,13 @@ final class SupportDesk
         });
     }
 
-    public function visible(array $actor, string $status = ''): array
+    public function visible(array $actor, string $status = '', string $module = ''): array
     {
         $query = $this->db->prepare(
-            'SELECT * FROM tickets WHERE (? = \'agent\' OR reporter_id = ?) AND (? = \'\' OR status = ?) ' .
+            'SELECT * FROM tickets WHERE (? = \'agent\' OR reporter_id = ?) AND (? = \'\' OR status = ?) AND (? = \'\' OR module = ?) ' .
             'ORDER BY CASE WHEN status = \'Resolved\' THEN 1 ELSE 0 END, due_at, id DESC LIMIT 100'
         );
-        $query->execute([$actor['role'], $actor['id'], $status, $status]);
+        $query->execute([$actor['role'], $actor['id'], $status, $status, $module, $module]);
         return $query->fetchAll();
     }
 
